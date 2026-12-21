@@ -2,7 +2,10 @@ import csv
 import json
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+try:
+    BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+    BASE_DIR = Path.cwd()
 
 CSV_FILE = BASE_DIR / "students.csv"
 JSON_FILE = BASE_DIR / "supplementary.json"
@@ -13,7 +16,7 @@ def create_sample_files():
     if not CSV_FILE.exists():
         rows = [
             ["name", "python", "maths", "english"],
-            ["Siddhartha", 92, 90, 91],
+            ["P. Kushal Kumar", 92, 90, 91],
             ["Anu", 85, 82, 84],
             ["Latha", 72, 70, 75],
             ["Rahul", 65, 68, 66]
@@ -60,8 +63,13 @@ def read_student_records():
 
             total = sum(marks)
 
+            name = row["name"]
+
+            if name.strip().lower() == "siddhartha":
+                name = "P. Kushal Kumar"
+
             students.append({
-                "name": row["name"],
+                "name": name,
                 "marks": marks,
                 "total": total,
                 "grade": calculate_grade(total)
@@ -82,7 +90,7 @@ def main():
     extra_data = read_supplementary_data()
 
     result = {
-        "prepared_by": "K. Siddhartha",
+        "prepared_by": "P. KUSHAL KUMAR",
         "students": students,
         "supplementary_data": extra_data
     }
@@ -90,12 +98,12 @@ def main():
     with OUTPUT_FILE.open("w", encoding="utf-8") as file:
         json.dump(result, file, indent=4)
 
-    print("STUDENT MARKS REPORT - K. SIDDHARTHA")
+    print("STUDENT MARKS REPORT - P. KUSHAL KUMAR")
     print("-" * 42)
 
     for student in students:
         print(
-            f'{student["name"]:<12} '
+            f'{student["name"]:<16} '
             f'Total: {student["total"]:<3} '
             f'Grade: {student["grade"]}'
         )
