@@ -3,7 +3,11 @@ import numpy as np
 import time
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+try:
+    BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+    BASE_DIR = Path.cwd()
+
 DATA_FILE = BASE_DIR / "retail_sales.csv"
 
 
@@ -32,10 +36,15 @@ def create_dataset():
 def main():
     create_dataset()
 
+    print("=" * 55)
+    print("RETAIL SALES DATA ANALYSIS")
+    print("PREPARED BY: P. KUSHAL KUMAR")
+    print("=" * 55)
+
     # Load dataset
     df = pd.read_csv(DATA_FILE)
 
-    print("ORIGINAL DATASET")
+    print("\nORIGINAL DATASET")
     print(df)
 
     print("\nDATASET INFORMATION")
@@ -120,6 +129,10 @@ def main():
 
     print(f"NumPy vectorised time: {vector_time:.6f} seconds")
     print(f"Python loop time: {loop_time:.6f} seconds")
+
+    print("\n" + "=" * 55)
+    print("REPORT PREPARED BY: P. KUSHAL KUMAR")
+    print("=" * 55)
 
 
 if __name__ == "__main__":
